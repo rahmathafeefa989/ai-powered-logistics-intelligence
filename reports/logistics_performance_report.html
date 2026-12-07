@@ -1,0 +1,586 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Logistics Operations Report</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+            background-color: #f4f6f9;
+            color: #333;
+        }
+
+        h1 {
+            color: #1f3a5f;
+        }
+
+        h2 {
+            color: #28527a;
+            margin-top: 35px;
+        }
+
+        .kpi-container {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .kpi-card {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            min-width: 180px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+        }
+
+        .kpi-value {
+            font-size: 24px;
+            font-weight: bold;
+            color: #1f6e8c;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            margin-top: 15px;
+        }
+
+        th, td {
+            padding: 12px;
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+
+        th {
+            background-color: #1f3a5f;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+
+        .alert {
+            background: #fff0f0;
+            padding: 15px;
+            border-left: 5px solid #d9534f;
+            margin-top: 15px;
+        }
+
+        .insights {
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            line-height: 1.8;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Logistics Operations Performance Report</h1>
+    <p>Historical shipment performance analysis</p>
+
+    <h2>Overall Performance</h2>
+
+    <div class="kpi-container">
+
+        <div class="kpi-card">
+            <p>Total Orders</p>
+            <div class="kpi-value">65,752</div>
+        </div>
+
+        <div class="kpi-card">
+            <p>Late Shipment Rate</p>
+            <div class="kpi-value">57.31%</div>
+        </div>
+
+        <div class="kpi-card">
+            <p>On-Time Shipment Rate</p>
+            <div class="kpi-value">42.69%</div>
+        </div>
+
+        <div class="kpi-card">
+            <p>Average Delay</p>
+            <div class="kpi-value">1.62 days</div>
+        </div>
+
+    </div>
+
+    <h2>Shipping Mode Performance</h2>
+    <table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>shipping_mode</th>
+      <th>total_orders</th>
+      <th>late_orders</th>
+      <th>late_rate</th>
+      <th>average_delay</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>First Class</td>
+      <td>9602</td>
+      <td>9602</td>
+      <td>100.00</td>
+      <td>1.00</td>
+    </tr>
+    <tr>
+      <td>Same Day</td>
+      <td>3407</td>
+      <td>1648</td>
+      <td>48.37</td>
+      <td>1.00</td>
+    </tr>
+    <tr>
+      <td>Second Class</td>
+      <td>12256</td>
+      <td>9803</td>
+      <td>79.99</td>
+      <td>2.50</td>
+    </tr>
+    <tr>
+      <td>Standard Class</td>
+      <td>37632</td>
+      <td>14995</td>
+      <td>39.85</td>
+      <td>1.50</td>
+    </tr>
+  </tbody>
+</table>
+
+    <h2>Regional Performance</h2>
+    <table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>destination_region</th>
+      <th>total_orders</th>
+      <th>late_orders</th>
+      <th>late_rate</th>
+      <th>average_delay</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Central Africa</td>
+      <td>533</td>
+      <td>320</td>
+      <td>60.04</td>
+      <td>1.61</td>
+    </tr>
+    <tr>
+      <td>East Africa</td>
+      <td>589</td>
+      <td>348</td>
+      <td>59.08</td>
+      <td>1.59</td>
+    </tr>
+    <tr>
+      <td>South of  USA</td>
+      <td>1280</td>
+      <td>753</td>
+      <td>58.83</td>
+      <td>1.65</td>
+    </tr>
+    <tr>
+      <td>West Asia</td>
+      <td>1935</td>
+      <td>1132</td>
+      <td>58.50</td>
+      <td>1.60</td>
+    </tr>
+    <tr>
+      <td>Western Europe</td>
+      <td>9563</td>
+      <td>5585</td>
+      <td>58.40</td>
+      <td>1.63</td>
+    </tr>
+    <tr>
+      <td>Eastern Europe</td>
+      <td>1246</td>
+      <td>723</td>
+      <td>58.03</td>
+      <td>1.63</td>
+    </tr>
+    <tr>
+      <td>Southeast Asia</td>
+      <td>4173</td>
+      <td>2421</td>
+      <td>58.02</td>
+      <td>1.62</td>
+    </tr>
+    <tr>
+      <td>South Asia</td>
+      <td>3219</td>
+      <td>1865</td>
+      <td>57.94</td>
+      <td>1.64</td>
+    </tr>
+    <tr>
+      <td>US Center</td>
+      <td>1852</td>
+      <td>1071</td>
+      <td>57.83</td>
+      <td>1.58</td>
+    </tr>
+    <tr>
+      <td>East of USA</td>
+      <td>2219</td>
+      <td>1276</td>
+      <td>57.50</td>
+      <td>1.61</td>
+    </tr>
+    <tr>
+      <td>Eastern Asia</td>
+      <td>3171</td>
+      <td>1818</td>
+      <td>57.33</td>
+      <td>1.63</td>
+    </tr>
+    <tr>
+      <td>Central America</td>
+      <td>9001</td>
+      <td>5156</td>
+      <td>57.28</td>
+      <td>1.61</td>
+    </tr>
+    <tr>
+      <td>West of USA</td>
+      <td>2536</td>
+      <td>1451</td>
+      <td>57.22</td>
+      <td>1.62</td>
+    </tr>
+    <tr>
+      <td>North Africa</td>
+      <td>1013</td>
+      <td>578</td>
+      <td>57.06</td>
+      <td>1.60</td>
+    </tr>
+    <tr>
+      <td>Oceania</td>
+      <td>4175</td>
+      <td>2382</td>
+      <td>57.05</td>
+      <td>1.61</td>
+    </tr>
+    <tr>
+      <td>South America</td>
+      <td>4738</td>
+      <td>2696</td>
+      <td>56.90</td>
+      <td>1.62</td>
+    </tr>
+    <tr>
+      <td>Central Asia</td>
+      <td>180</td>
+      <td>102</td>
+      <td>56.67</td>
+      <td>1.74</td>
+    </tr>
+    <tr>
+      <td>Southern Africa</td>
+      <td>380</td>
+      <td>214</td>
+      <td>56.32</td>
+      <td>1.53</td>
+    </tr>
+    <tr>
+      <td>Northern Europe</td>
+      <td>3564</td>
+      <td>1996</td>
+      <td>56.00</td>
+      <td>1.63</td>
+    </tr>
+    <tr>
+      <td>Southern Europe</td>
+      <td>3390</td>
+      <td>1895</td>
+      <td>55.90</td>
+      <td>1.59</td>
+    </tr>
+    <tr>
+      <td>Caribbean</td>
+      <td>2675</td>
+      <td>1487</td>
+      <td>55.59</td>
+      <td>1.62</td>
+    </tr>
+    <tr>
+      <td>West Africa</td>
+      <td>1174</td>
+      <td>626</td>
+      <td>53.32</td>
+      <td>1.63</td>
+    </tr>
+    <tr>
+      <td>Canada</td>
+      <td>291</td>
+      <td>153</td>
+      <td>52.58</td>
+      <td>1.64</td>
+    </tr>
+  </tbody>
+</table>
+
+    <h2>Potential Operational Alerts</h2>
+
+    <div class="alert">
+        <strong>2 shipping modes flagged for investigation.</strong>
+        <p>These modes exceeded the late-shipment alert threshold.</p>
+    </div>
+
+    <table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>shipping_mode</th>
+      <th>total_orders</th>
+      <th>late_orders</th>
+      <th>late_rate</th>
+      <th>average_delay</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>First Class</td>
+      <td>9602</td>
+      <td>9602</td>
+      <td>100.00</td>
+      <td>1.00</td>
+    </tr>
+    <tr>
+      <td>Second Class</td>
+      <td>12256</td>
+      <td>9803</td>
+      <td>79.99</td>
+      <td>2.50</td>
+    </tr>
+  </tbody>
+</table>
+
+    <h2>AI-Assisted Management Insights</h2>
+
+    <div class="insights">
+        <p><strong>Logistics Operations Management Report</strong><br />
+<em>Prepared for: Executive Leadership Team</em><br />
+<em>Date: 4 Dec 2026</em>  </p>
+<hr />
+<h3>1. Overall Performance</h3>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Total orders</td>
+<td><strong>65,752</strong></td>
+</tr>
+<tr>
+<td>Cancelled orders</td>
+<td><strong>2,855</strong></td>
+</tr>
+<tr>
+<td>Eligible orders</td>
+<td><strong>62,897</strong></td>
+</tr>
+<tr>
+<td>Late orders</td>
+<td><strong>36,048</strong></td>
+</tr>
+<tr>
+<td>On‑time orders</td>
+<td><strong>26,849</strong></td>
+</tr>
+<tr>
+<td>Late shipment rate</td>
+<td><strong>57.31 %</strong></td>
+</tr>
+<tr>
+<td>On‑time shipment rate</td>
+<td><strong>42.69 %</strong></td>
+</tr>
+<tr>
+<td>Average delay (late orders)</td>
+<td><strong>1.62 days</strong></td>
+</tr>
+<tr>
+<td>Average shipping duration</td>
+<td><strong>3.5 days</strong></td>
+</tr>
+</tbody>
+</table>
+<p><em>Fact:</em> More than half of all shipments are delayed, with an average lag of 1.6 days.<br />
+<em>Possible explanation:</em> The high late‑rate may reflect capacity constraints or process bottlenecks, but the data set does not provide causal evidence.</p>
+<hr />
+<h3>2. Shipping Mode Analysis</h3>
+<table>
+<thead>
+<tr>
+<th>Shipping Mode</th>
+<th>Total Orders</th>
+<th>Late Orders</th>
+<th>Late Rate</th>
+<th>Avg. Delay</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>First Class</strong></td>
+<td>9,602</td>
+<td>9,602</td>
+<td><strong>100 %</strong></td>
+<td>1.00 day</td>
+</tr>
+<tr>
+<td>Same Day</td>
+<td>3,407</td>
+<td>1,648</td>
+<td>48.37 %</td>
+<td>1.00 day</td>
+</tr>
+<tr>
+<td><strong>Second Class</strong></td>
+<td>12,256</td>
+<td>9,803</td>
+<td><strong>79.99 %</strong></td>
+<td><strong>2.50 days</strong></td>
+</tr>
+<tr>
+<td>Standard Class</td>
+<td>37,632</td>
+<td>14,995</td>
+<td>39.85 %</td>
+<td>1.50 days</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Strongest mode:</strong> <em>Standard Class</em> – lowest late rate (39.8 %) and moderate delay (1.5 days).<br />
+<strong>Weakest modes:</strong><br />
+- <em>First Class</em> – 100 % late rate, indicating every shipment in this bucket is delayed.<br />
+- <em>Second Class</em> – 80 % late rate and the longest average delay (2.5 days).  </p>
+<p><em>Fact:</em> First Class and Second Class together account for 21,858 orders (≈33 % of total) but generate 25,405 late orders (≈70 % of all late shipments).  </p>
+<hr />
+<h3>3. Regional Performance</h3>
+<table>
+<thead>
+<tr>
+<th>Region</th>
+<th>Total Orders</th>
+<th>Late Orders</th>
+<th>Late Rate</th>
+<th>Avg. Delay</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Central Africa</td>
+<td>533</td>
+<td>320</td>
+<td>60.04 %</td>
+<td>1.61 days</td>
+</tr>
+<tr>
+<td>East Africa</td>
+<td>589</td>
+<td>348</td>
+<td>59.08 %</td>
+<td>1.59 days</td>
+</tr>
+<tr>
+<td>South of USA</td>
+<td>1,280</td>
+<td>753</td>
+<td>58.83 %</td>
+<td>1.65 days</td>
+</tr>
+<tr>
+<td>West Asia</td>
+<td>1,935</td>
+<td>1,132</td>
+<td>58.50 %</td>
+<td>1.60 days</td>
+</tr>
+<tr>
+<td>Western Europe</td>
+<td>9,563</td>
+<td>5,585</td>
+<td>58.40 %</td>
+<td>1.63 days</td>
+</tr>
+<tr>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+</tr>
+<tr>
+<td>Canada</td>
+<td>291</td>
+<td>153</td>
+<td>52.58 %</td>
+<td>1.64 days</td>
+</tr>
+<tr>
+<td>West Africa</td>
+<td>1,174</td>
+<td>626</td>
+<td>53.32 %</td>
+<td>1.63 days</td>
+</tr>
+<tr>
+<td>Central Asia</td>
+<td>180</td>
+<td>102</td>
+<td>56.67 %</td>
+<td>1.74 days</td>
+</tr>
+</tbody>
+</table>
+<p><em>Fact:</em> Late rates cluster around 56–60 % across most regions; the lowest rates are observed in Canada (52.6 %) and West Africa (53.3 %).<br />
+<em>Possible explanation:</em> Regional variations may reflect differences in carrier performance, customs processing, or local infrastructure, but the data set does not confirm any specific cause.</p>
+<hr />
+<h3>4. Operational Alerts</h3>
+<table>
+<thead>
+<tr>
+<th>Shipping Mode</th>
+<th>Total Orders</th>
+<th>Late Orders</th>
+<th>Late Rate</th>
+<th>Avg. Delay</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>First Class</strong></td>
+<td>9,602</td>
+<td>9,602</td>
+<td><strong>100 %</strong></td>
+<td>1.00 day</td>
+</tr>
+<tr>
+<td><strong>Second Class</strong></td>
+<td>12,256</td>
+<td>9,803</td>
+<td><strong>79.99 %</strong></td>
+<td>2.50 days</td>
+</tr>
+</tbody>
+</table>
+<p>These two modes together produce the majority of late shipments and should be prioritized</p>
+    </div>
+
+</body>
+</html>
